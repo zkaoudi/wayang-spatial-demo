@@ -17,8 +17,6 @@ A dockerized demo of [Apache Wayang](https://wayang.apache.org/) showcasing cros
 ```bash
 git clone https://github.com/harrygav/wayang-demo.git
 cd wayang-demo
-git switch docker-fixes
-git pull origin docker-fixes
 ```
 
 ### 2. Build the base image first
