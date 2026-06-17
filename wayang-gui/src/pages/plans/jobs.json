@@ -1,0 +1,18 @@
+[
+    {
+      "id": "job1",
+      "name": "wordcount",
+      "status": "completed",
+      "runtime": "5s",
+      "logicalPlan": "path/to/logical/plan",
+      "executionPlan": "path/to/execution/plan"
+    },
+    {
+        "id": "job2",
+        "name": "dbjoin",
+        "status": "completed",
+        "runtime": "13s",
+        "logicalPlan": "path/to/logical/plan",
+        "executionPlan": "path/to/execution/plan"
+      }
+  ]

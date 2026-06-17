@@ -1,0 +1,65 @@
+{
+    "datacenters": [
+      {
+        "name": "us-west-1",
+        "location": "California, USA",
+        "latitude": 37.7749,
+        "longitude": -122.4194
+      },
+      {
+        "name": "eu-central-1",
+        "location": "Frankfurt, Germany",
+        "latitude": 50.1109,
+        "longitude": 8.6821
+      },
+      {
+        "name": "ap-southeast-1",
+        "location": "Singapore",
+        "latitude": 1.3521,
+        "longitude": 103.8198
+      },
+      {
+        "name": "sa-east-1",
+        "location": "São Paulo, Brazil",
+        "latitude": -23.5505,
+        "longitude": -46.6333
+      },
+      {
+        "name": "au-east-1",
+        "location": "Sydney, Australia",
+        "latitude": -33.8688,
+        "longitude": 151.2093
+      },
+      {
+        "name": "af-south-1",
+        "location": "Cape Town, South Africa",
+        "latitude": -33.9249,
+        "longitude": 18.4241
+      },
+      {
+        "name": "me-south-1",
+        "location": "Bahrain",
+        "latitude": 26.0667,
+        "longitude": 50.5577
+      },
+      {
+        "name": "ca-central-1",
+        "location": "Toronto, Canada",
+        "latitude": 43.6510,
+        "longitude": -79.3470
+      },
+      {
+        "name": "cn-north-1",
+        "location": "Beijing, China",
+        "latitude": 39.9042,
+        "longitude": 116.4074
+      },
+      {
+        "name": "in-south-1",
+        "location": "Mumbai, India",
+        "latitude": 19.0760,
+        "longitude": 72.8777
+      }
+    ]
+  }
+  

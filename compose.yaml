@@ -1,0 +1,126 @@
+name: wayang-demo
+
+services:
+  base:
+    container_name: wayang-demo-base
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.base
+
+  app:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.app
+    depends_on:
+      - base
+    ports:
+      - "8888:8888"
+      - "3000:3000"
+      - "4000:4000"
+    volumes:
+      - ./:/usr/src/app
+      - ./files:/tmp/files
+    tty: true
+    restart: always
+
+
+  postgres:
+    image: postgres:14-alpine
+    ports:
+      - 5432:5432
+    volumes:
+      - ./docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d/
+      - ./files:/tmp/files
+    environment:
+      - POSTGRES_PASSWORD=pass123t
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=tpch
+    tty: true
+
+  spark-cluster:
+    container_name: wayang-demo-spark-cluster
+    image: apache/spark:3.5.4-scala2.12-java17-python3-r-ubuntu
+    ports:
+      - 9090:8080
+      - 7077:7077
+    volumes:
+       - ./files:/opt/data
+    environment:
+       - SPARK_MODE=master
+       - SPARK_RPC_AUTHENTICATION_ENABLED=no
+       - SPARK_RPC_ENCRYPTION_ENABLED=no
+       - SPARK_RPC_MESSAGE_MAXSIZE=1000
+       - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
+       - SPARK_SSL_ENABLED=no
+       - SPARK_USER=spark
+    tty: true
+
+  spark-worker:
+    container_name: wayang-demo-spark-worker
+    image: apache/spark:3.5.4-scala2.12-java17-python3-r-ubuntu
+    volumes:
+       - ./files:/opt/data
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-cluster:7077
+      - SPARK_WORKER_MEMORY=16G
+      - SPARK_WORKER_CORES=1
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+      - SPARK_RPC_ENCRYPTION_ENABLED=no
+      - SPARK_RPC_MESSAGE_MAXSIZE=1000
+      - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
+      - SPARK_SSL_ENABLED=no
+      - SPARK_USER=spark
+    tty: true
+
+  flink-cluster:
+    image: flink:1.20.2-scala_2.12-java11
+    ports:
+      - 7071:7071
+    volumes:
+       - ./files:/opt/data
+    command: jobmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-cluster
+        jobmanager.rpc.port: 6123
+        rest.address: flink-cluster
+        rest.port: 7071
+        jobmanager.memory.process.size: 8g
+        taskmanager.memory.process.size: 8g
+        taskmanager.numberOfTaskSlots: 8
+        parallelism.default: 8
+        pekko.ask.timeout: 100s
+        pekko.lookup.timeout: 100s
+        high-availability: NONE
+        pekko.framesize: 2000m
+        rest.max-content-length: 2097152000
+        rest.client.max-content-length: 2097152000
+        taskmanager.memory.network.fraction: 0.3
+
+  flink-worker:
+    image: flink:1.20.2-scala_2.12-java11
+    depends_on:
+      - flink-cluster
+    command: taskmanager
+    scale: 1
+    volumes:
+       - ./files:/opt/data
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-cluster
+        jobmanager.rpc.port: 6123
+        taskmanager.memory.process.size: 8g
+        taskmanager.numberOfTaskSlots: 8
+        parallelism.default: 8
+        pekko.framesize: 2097152000
+        pekko.ask.timeout: 100s
+        pekko.lookup.timeout: 100s
+        task.cancellation.timeout: 120s
+        rest.address: flink-worker
+        rest.port: 7071
+        rest.max-content-length: 2097152000
+        rest.client.max-content-length: 2097152000
+        taskmanager.memory.network.fraction: 0.3

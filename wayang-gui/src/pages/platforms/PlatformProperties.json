@@ -1,0 +1,34 @@
+{
+  "platforms": [
+    {
+      "name": "Postgres",
+      "icon": "postgres.svg",
+      "color": "#003B6F"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql.svg",
+      "color": "#FF0000"
+    },
+    {
+      "name": "Spark",
+      "icon": "spark.svg",
+      "color": "#000000" 
+    },
+    {
+      "name": "Flink",
+      "icon": "flink.png",
+      "color": "#FFC0CB"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow.svg",
+      "color": "#FFA500"
+    },
+    {
+      "name": "Java",
+      "icon": "java.png",
+      "color": "#F89820"
+    }
+  ]
+}

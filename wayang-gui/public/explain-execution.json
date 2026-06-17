@@ -1,0 +1,57 @@
+{
+  "name": "JavaLocalCallbackSink",
+  "platform": "Java Streams",
+  "children": [
+    {
+      "name": "JavaCount",
+      "platform": "Java Streams",
+      "children": [
+        {
+          "name": "JavaSpatialJoin",
+          "platform": "Java Streams",
+          "attributes": { "operation": "2->1" },
+          "children": [
+            {
+              "name": "SqlToStreamOperator",
+              "platform": "Java Streams",
+              "attributes": { "operation": "convert out@PostgresSpatialFilter" },
+              "children": [
+                {
+                  "name": "PostgresSpatialFilter",
+                  "platform": "PostgreSQL",
+                  "attributes": { "operation": "1->1" },
+                  "children": [
+                    {
+                      "name": "PostgresTableSource",
+                      "platform": "PostgreSQL",
+                      "attributes": { "operation": "0->1" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "JavaSpatialFilter",
+              "platform": "Java Streams",
+              "attributes": { "operation": "1->1" },
+              "children": [
+                {
+                  "name": "JavaMapOperator",
+                  "platform": "Java Streams",
+                  "attributes": { "operation": "1->1" },
+                  "children": [
+                    {
+                      "name": "JavaTextFileSource",
+                      "platform": "Java Streams",
+                      "attributes": { "operation": "0->1" }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

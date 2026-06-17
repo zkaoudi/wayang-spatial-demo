@@ -1,0 +1,1 @@
+{"name":"LocalCallbackSink","children":[{"name":"JoinOperator","children":[{"name":"MapOperator","children":[{"name":"MapOperator","children":[{"name":"PostgresTableSource","platform":"PostgreSQL"}]}]},{"name":"MapOperator","children":[{"name":"TextFileSource"}]}]}]}
